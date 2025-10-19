@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xem Video - TeraTube</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://apis.google.com/js/api.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo" onclick="goHome()">
+                <div class="logo-icon">T</div>
+                <h1>Tera<span>Tube</span></h1>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchBox" placeholder="Tìm kiếm video..." />
+                    <button onclick="searchVideos()">Tìm kiếm</button>
+                </div>
+            </div>
+            <div class="user-section">
+                <button id="signInBtn" class="sign-in-btn">
+                    🔐 Đăng nhập
+                </button>
+                <div id="userMenu" class="user-menu" style="display: none;">
+                    <img id="userAvatar" class="user-avatar" src="" alt="User" />
+                    <button onclick="signOut()" class="sign-out-btn">Đăng xuất</button>
+                </div>
+            </div>
+        </header>
+
+        <div id="videoContainer" class="video-container">
+            <!-- Video iframe will be inserted here -->
+        </div>
+
+        <div class="video-details">
+            <h2 id="videoTitle">Đang tải video...</h2>
+            <div class="video-actions">
+                <button id="likeBtn" class="action-btn" onclick="likeCurrentVideo()" disabled>
+                    👍 Thích
+                </button>
+                <button id="dislikeBtn" class="action-btn" onclick="dislikeCurrentVideo()" disabled>
+                    👎 Dislike
+                </button>
+                <button id="subscribeBtn" class="action-btn subscribe-btn" onclick="subscribeCurrentChannel()" disabled>
+                    🔔 Đăng ký
+                </button>
+            </div>
+            <p id="videoChannel" class="channel-info"></p>
+        </div>
+
+        <!-- Comment Section -->
+        <div id="commentSection" class="comment-section" style="display: none;">
+            <h3>💬 Bình luận</h3>
+            <div class="comment-input-container">
+                <textarea id="commentInput" placeholder="Viết bình luận..."></textarea>
+                <button onclick="postCurrentComment()" class="post-comment-btn">Đăng</button>
+            </div>
+            <div id="commentList" class="comment-list"></div>
+        </div>
+
+        <div class="related-videos">
+            <h3>Video liên quan</h3>
+            <div id="relatedVideos" class="video-grid">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    Đang tải video liên quan...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="video.js"></script>
+    <script>
+        window.onload = () => {
+            loadGoogleAPI();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Channel - TeraTube</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://apis.google.com/js/api.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo" onclick="goHome()">
+                <div class="logo-icon">T</div>
+                <h1>Tera<span>Tube</span></h1>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchBox" placeholder="Tìm kiếm video..." />
+                    <button onclick="searchVideos()">Tìm kiếm</button>
+                </div>
+            </div>
+            <div class="user-section">
+                <button id="signInBtn" class="sign-in-btn">
+                    🔐 Đăng nhập
+                </button>
+                <div id="userMenu" class="user-menu" style="display: none;">
+                    <img id="userAvatar" class="user-avatar" src="" alt="User" />
+                    <button onclick="signOut()" class="sign-out-btn">Đăng xuất</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Channel Banner -->
+        <div class="channel-banner">
+            <div class="channel-header">
+                <img id="channelAvatar" class="channel-avatar" src="" alt="Channel Avatar" />
+                <div class="channel-info-header">
+                    <h2 id="channelName">Đang tải...</h2>
+                    <div class="channel-meta">
+                        <span id="subscriberCount">0 subscribers</span>
+                        <span id="videoCountStat">0 videos</span>
+                    </div>
+                    <p id="channelDescription" class="channel-description"></p>
+                    <button id="subscribeBtn" class="action-btn subscribe-btn" onclick="subscribeCurrentChannel()" disabled style="margin-top: 15px;">
+                        🔔 Đăng ký
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Channel Stats -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-value" id="totalVideos">0</span>
+                <span class="stat-label">Videos</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="totalViews">0</span>
+                <span class="stat-label">Tổng lượt xem</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="subscriberDisplay">0</span>
+                <span class="stat-label">Subscribers</span>
+            </div>
+        </div>
+
+        <!-- Channel Tabs -->
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="loadChannelVideos()">📹 Videos</button>
+            <button class="filter-btn" onclick="loadPopularVideos()">🔥 Phổ biến nhất</button>
+            <button class="filter-btn" onclick="loadRecentVideos()">🆕 Mới nhất</button>
+            
+            <div class="view-toggle">
+                <button class="view-btn active" onclick="toggleView('grid')" title="Grid View">
+                    ⊞
+                </button>
+                <button class="view-btn" onclick="toggleView('list')" title="List View">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <!-- Videos Grid -->
+        <div id="videoList">
+            <div class="loading">
+                <div class="spinner"></div>
+                Đang tải video của channel...
+            </div>
+        </div>
+
+        <!-- Load More Button -->
+        <div id="loadMoreContainer" style="text-align: center; margin: 30px 0; display: none;">
+            <button class="load-more-btn" onclick="loadMoreVideos()">
+                Tải thêm video
+            </button>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="channel.js"></script>
+    <script>
+        window.onload = () => {
+            loadGoogleAPI();
+        };
+        
+        function subscribeCurrentChannel() {
+            const channelId = new URLSearchParams(window.location.search).get("id");
+            if (channelId && typeof subscribeToChannel === 'function') {
+                subscribeToChannel(channelId);
+            }
+        }
+    </script>
+</body>
+</html>

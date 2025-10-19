@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shorts - TeraTube</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://apis.google.com/js/api.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo" onclick="goHome()">
+                <div class="logo-icon">T</div>
+                <h1>Tera<span>Tube</span></h1>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchBox" placeholder="Tìm kiếm video..." />
+                    <button onclick="searchVideos()">Tìm kiếm</button>
+                </div>
+            </div>
+            <div class="user-section">
+                <button id="signInBtn" class="sign-in-btn">
+                    🔐 Đăng nhập
+                </button>
+                <div id="userMenu" class="user-menu" style="display: none;">
+                    <img id="userAvatar" class="user-avatar" src="" alt="User" />
+                    <button onclick="signOut()" class="sign-out-btn">Đăng xuất</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="shorts-container">
+            <div class="shorts-header">
+                <h2>📱 YouTube Shorts</h2>
+                <p>Video ngắn dọc dưới 60 giây</p>
+            </div>
+
+            <div id="shortsList" class="shorts-grid">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    Đang tải Shorts...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="shorts.js"></script>
+    <script>
+        window.onload = () => {
+            loadGoogleAPI();
+        };
+    </script>
+</body>
+</html>

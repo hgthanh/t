@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết Quả Tìm Kiếm - TeraTube</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo" onclick="goHome()">
+                <div class="logo-icon">T</div>
+                <h1>Tera<span>Tube</span></h1>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchBox" placeholder="Tìm kiếm video..." />
+                    <button onclick="searchVideos()">Tìm kiếm</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-value" id="videoCount">0</span>
+                <span class="stat-label">Kết quả</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">100%</span>
+                <span class="stat-label">No Ads</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">∞</span>
+                <span class="stat-label">Free Forever</span>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <div style="color: white; font-weight: 600;">Kết quả tìm kiếm cho: <span id="searchQuery" style="color: #ff0000;"></span></div>
+            
+            <div class="view-toggle">
+                <button class="view-btn active" onclick="toggleView('grid')" title="Grid View">
+                    ⊞
+                </button>
+                <button class="view-btn" onclick="toggleView('list')" title="List View">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <div id="videoList">
+            <div class="loading">
+                <div class="spinner"></div>
+                Đang tìm kiếm...
+            </div>
+        </div>
+    </div>
+
+    <script src="search.js"></script>
+</body>
+</html>
